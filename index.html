@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura China en Panamá</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(to right, #b31b1b, #d62828);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            color: #ffde59;
+        }
+        
+        .header-title h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .header-title p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: #333;
+            padding: 12px 0;
+        }
+        
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-menu li {
+            margin: 0 15px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            background-color: #b31b1b;
+        }
+        
+        .nav-menu a.active {
+            background-color: #d62828;
+        }
+        
+        /* Sección principal */
+        .main-content {
+            padding: 40px 0;
+            background-color: white;
+            border-radius: 8px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        section {
+            margin-bottom: 50px;
+            padding-top: 60px;
+            margin-top: -60px;
+        }
+        
+        h2 {
+            color: #b31b1b;
+            border-bottom: 3px solid #ffde59;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #333;
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* Tabla */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .info-table th {
+            background-color: #b31b1b;
+            color: white;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        .info-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .info-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .info-table tr:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Carrusel */
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 30px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            flex-shrink: 0;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .carousel-btn:hover {
+            background-color: rgba(179, 27, 27, 0.8);
+        }
+        
+        .prev-btn {
+            left: 15px;
+        }
+        
+        .next-btn {
+            right: 15px;
+        }
+        
+        /* Video */
+        .video-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        
+        .video-container {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 315px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        /* Secciones de contenido secundario (ocultas inicialmente) */
+        .secondary-content {
+            display: none;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 5px solid #b31b1b;
+        }
+        
+        .secondary-content.active {
+            display: block;
+        }
+        
+        .back-to-top {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .back-to-top:hover {
+            background-color: #b31b1b;
+        }
+        
+        /* Enlaces a páginas secundarias */
+        .secondary-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .link-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .link-icon {
+            font-size: 2.5rem;
+            color: #b31b1b;
+            margin-bottom: 15px;
+        }
+        
+        .link-card h3 {
+            margin-bottom: 10px;
+            color: #b31b1b;
+        }
+        
+        .link-card .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #b31b1b;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .link-card .btn:hover {
+            background-color: #d62828;
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 30px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: #ffde59;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .logo-title {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+                justify-content: center;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 0;
+            }
+            
+            .carousel-slide img {
+                height: 300px;
+            }
+            
+            .carousel-btn {
+                padding: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="logo-title">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <div class="header-title">
+                        <h1>Cultura China en Panamá y su Influencia</h1>
+                        <p>Un puente entre dos mundos, un corazón que late al ritmo del istmo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="active nav-link" data-target="inicio">Inicio</a></li>
+                <li><a href="#gastronomia" class="nav-link" data-target="gastronomia">Gastronomía</a></li>
+                <li><a href="#vestimenta" class="nav-link" data-target="vestimenta">Vestimenta</a></li>
+                <li><a href="#ubicacion" class="nav-link" data-target="ubicacion">Ubicación Regional</a></li>
+                <li><a href="#sitios" class="nav-link" data-target="sitios">Sitios Históricos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <main class="main-content">
+            <!-- Contenido de Inicio (visible por defecto) -->
+            <div id="inicio-content">
+                <!-- Introducción -->
+                <section id="introduccion">
+                    <h2><i class="fas fa-info-circle"></i> Cultura China: Una Tradición Milenaria</h2>
+                    <p>La cultura china es una de las más antiguas y ricas del mundo, con una historia que abarca más de 5,000 años. Esta civilización milenaria ha contribuido significativamente a la humanidad en áreas como la filosofía, la ciencia, el arte y la tecnología.</p>
+                    <p>En Panamá, la influencia china comenzó con la llegada de los primeros inmigrantes en el siglo XIX, quienes participaron en la construcción del ferrocarril transístmico y posteriormente en la construcción del Canal de Panamá. Hoy en día, la comunidad china en Panamá es una de las más importantes y organizadas del país, contribuyendo significativamente a la economía, la gastronomía y la cultura panameña.</p>
+                    <p>La fusión de las tradiciones chinas con la cultura panameña ha creado una identidad única, visible en celebraciones como el Año Nuevo Chino, en la vibrante comunidad del Barrio Chino de la Ciudad de Panamá, y en la creciente popularidad de la medicina tradicional china en el país.</p>
+                </section>
+
+                <!-- Tabla informativa -->
+                <section id="informacion">
+                    <h2><i class="fas fa-table"></i> Información Relevante sobre la Cultura China</h2>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Información</th>
+                                <th>Influencia en Panamá</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Cultura</strong></td>
+                                <td>Milenaria, basada en valores confucianos, taoístas y budistas. Énfasis en la familia, la educación y la armonía social.</td>
+                                <td>Valores familiares fuertes, celebraciones como el Año Nuevo Chino, medicina tradicional.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ubicación Regional</strong></td>
+                                <td>Originaria de Asia Oriental, principalmente China continental, Taiwán, Hong Kong y Macao.</td>
+                                <td>Comunidades chinas establecidas en Ciudad de Panamá, Colón, David y Santiago.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lengua</strong></td>
+                                <td>Chino mandarín (oficial), cantonés, hakka y otros dialectos regionales.</td>
+                                <td>Enseñanza del mandarín en algunas escuelas, restaurantes con menús bilingües, celebraciones culturales.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Religión</strong></td>
+                                <td>Budismo, taoísmo, confucianismo, cristianismo (minorías).</td>
+                                <td>Templos budistas en la Ciudad de Panamá, sincretismo religioso en algunas comunidades.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contribuciones</strong></td>
+                                <td>Invención del papel, la brújula, la pólvora y la imprenta.</td>
+                                <td>Empresarios chinos en comercio, supermercados, restaurantes e importación.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Galería de imágenes tipo carrusel -->
+                <section id="galeria">
+                    <h2><i class="fas fa-images"></i> Galería: Cultura China en Panamá</h2>
+                    <div class="carousel-container">
+                        <div class="carousel-slide">
+                            <img src="https://www.midiario.com/resizer/v2/UU7NSFBU7FGQTAG5MZ33DC23ZE.jpeg?auth=ec74683055b8ff7a06293a724f0eba68a55184fd7e1d4150f8b2c1ccb2d5f854&width=1200" alt="Celebración de Año Nuevo Chino en Panamá">
+                            <img src="https://revistapanorama.com/storage/2016/02/CEG4174.jpg" alt="Arquitectura china en el Barrio Chino de Panamá">
+                            <img src="https://www.journee-mondiale.com/es/wp-content/uploads/2025/03/2025-03-25-01-22-43_.webp" alt="Gastronomía china-panameña">
+                            <img src="https://cloudfront-us-east-1.images.arcpublishing.com/infobae/DCM4KDBQ2NCEBF7EDTWD6QQRBE.png" alt="Dragón chino en desfile panameño">
+                            <img src="https://estudiosdechino.com/wp-content/uploads/2025/02/Captura-de-pantalla-2025-02-25-a-las-20.39.14.png" alt="Arte y caligrafía china">
+                        </div>
+                        <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                        <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <p style="text-align: center; margin-top: 15px; font-style: italic;">Imágenes que muestran la rica influencia de la cultura china en Panamá, desde celebraciones tradicionales hasta la arquitectura y gastronomía.</p>
+                </section>
+
+                <!-- Video y texto explicativo -->
+                <section id="video">
+                    <h2><i class="fas fa-video"></i> La Influencia China en Panamá</h2>
+                    <div class="video-section">
+                        <div class="video-container">
+                            <iframe src="https://drive.google.com/file/d/1h-y0F0sm0G20ib_O3B42sJB_XHsz48Q6/preview?autoplay=1" title="Influencia china en Panamá" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-text">
+                            <h3>La Diáspora China en el Istmo</h3>
+                            <p>La comunidad china en Panamá es una de las más antiguas de América Latina. Los primeros inmigrantes llegaron en el siglo XIX para trabajar en la construcción del Ferrocarril de Panamá y posteriormente en las obras del Canal.</p>
+                            <p>Hoy en día, se estima que hay más de 200,000 personas de ascendencia china en Panamá, lo que representa aproximadamente el 5% de la población total del país. Esta comunidad ha mantenido vivas sus tradiciones mientras se integra plenamente a la sociedad panameña.</p>
+                            <p>El Barrio Chino de la Ciudad de Panamá, ubicado en el corregimiento de Bella Vista, es el más grande de América Latina y un testimonio vibrante de esta fusión cultural. Allí se pueden encontrar restaurantes auténticos, tiendas de medicina tradicional, templos budistas y celebrar festividades como el Año Nuevo Lunar.</p>
+                            <p>La influencia china en Panamá es especialmente notable en la gastronomía, con platos como el arroz frito, los tallarines chinos y el pato laqueado que se han fusionado con ingredientes locales para crear una cocina única.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Enlaces a páginas secundarias -->
+                <section id="enlaces">
+                    <h2><i class="fas fa-link"></i> Explora Más Sobre la Cultura China</h2>
+                    <p>Descubre diferentes aspectos de la cultura china y su influencia en Panamá a través de nuestras páginas especializadas:</p>
+                    
+                    <div class="secondary-links">
+                        <div class="link-card" data-target="gastronomia">
+                            <div class="link-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h3>Gastronomía</h3>
+                            <p>Explora la rica cocina china y su adaptación en Panamá, desde dim sum hasta fusiones con ingredientes locales.</p>
+                            <button class="btn">Ver más</button>
+                        </div>
+                        
+                        <div class="link-card" data-target="vestimenta">
+                            <div class="link-icon">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <h3>Vestimenta</h3>
+                            <p>Conoce la evolución de la vestimenta tradicional china y su presencia en las celebraciones panameñas.</p>
+                            <button class="btn">Ver más</button>
+                        </div>
+                        
+                        <div class="link-card" data-target="ubicacion">
+                            <div class="link-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3>Ubicación Regional</h3>
+                            <p>Descubre dónde se asentaron las comunidades chinas en Panamá y su distribución actual en el país.</p>
+                            <button class="btn">Ver más</button>
+                        </div>
+                        
+                        <div class="link-card" data-target="sitios">
+                            <div class="link-icon">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <h3>Sitios Históricos</h3>
+                            <p>Visita los lugares más importantes de la herencia china en Panamá, como templos y barrios emblemáticos.</p>
+                            <button class="btn">Ver más</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sección de Gastronomía (oculta inicialmente) -->
+            <div id="gastronomia" class="secondary-content">
+                <h2><i class="fas fa-utensils"></i> Gastronomía China en Panamá</h2>
+                <p>La gastronomía china es una de las más diversas y reconocidas del mundo, y en Panamá ha encontrado un terreno fértil para adaptarse y fusionarse con ingredientes locales, creando una cocina única.</p>
+                
+                <h3>Platos Tradicionales Chinos en Panamá</h3>
+                <ul>
+                    <li><strong>Dim Sum:</strong> Pequeños bocados al vapor que se han popularizado en los restaurantes panameños.</li>
+                    <li><strong>Arroz Frito:</strong> Adaptado con mariscos locales y vegetales tropicales.</li>
+                    <li><strong>Pato Laqueado:</strong> Servido en restaurantes especializados con salsa agridulce.</li>
+                    <li><strong>Tallarines Chinos:</strong> Preparados con técnicas tradicionales pero con ingredientes locales.</li>
+                </ul>
+                
+                <h3>Fusiones Gastronómicas</h3>
+                <p>La comunidad china en Panamá ha creado interesantes fusiones, como el "arroz con pollo a la china" que combina el plato típico panameño con técnicas de cocción china, o los "tamales chinos" que usan hojas de plátano pero con rellenos de cerdo agridulce.</p>
+                
+                <h3>Restaurantes Emblemáticos</h3>
+                <p>En el Barrio Chino de la Ciudad de Panamá se encuentran algunos de los restaurantes más antiguos y auténticos, como el Restaurante Lung Fung y el Gran China, que han servido a generaciones de panameños.</p>
+                
+                
+            </div>
+
+            <!-- Sección de Vestimenta (oculta inicialmente) -->
+            <div id="vestimenta" class="secondary-content">
+                <h2><i class="fas fa-tshirt"></i> Vestimenta Tradicional China</h2>
+                <p>La vestimenta tradicional china tiene una rica historia que se remonta a miles de años, y aunque en la vida cotidiana los chino-panameños visten ropa occidental, durante festividades importantes aún se pueden apreciar trajes tradicionales.</p>
+                
+                <h3>El Qipao o Cheongsam</h3>
+                <p>Este elegante vestido femenino, con su característico cuello alto y ajuste entallado, es comúnmente usado durante celebraciones como el Año Nuevo Chino en Panamá. En las comunidades chino-panameñas, a veces se adapta con telas más ligeras para el clima tropical.</p>
+                
+                <h3>El Hanfu</h3>
+                <p>La vestimenta tradicional han, que data de la dinastía Han, ocasionalmente se usa en representaciones culturales y festivales en Panamá, especialmente en presentaciones de danza y teatro.</p>
+                
+                <h3>Vestimenta Masculina Tradicional</h3>
+                <p>El changshan para hombres, una túnica similar al qipao, se puede ver en ceremonias tradicionales y bodas dentro de la comunidad china en Panamá.</p>
+                
+                <h3>Adaptaciones al Clima Panameño</h3>
+                <p>Debido al clima tropical de Panamá, las telas de seda tradicionales a veces se sustituyen por algodón o lino, y los diseños pueden ser más holgados para mayor comodidad.</p>
+                
+                
+            </div>
+
+            <!-- Sección de Ubicación Regional (oculta inicialmente) -->
+            <div id="ubicacion" class="secondary-content">
+                <h2><i class="fas fa-map-marked-alt"></i> Ubicación de la Comunidad China en Panamá</h2>
+                <p>La comunidad china en Panamá se ha distribuido estratégicamente a lo largo del país, con concentraciones significativas en áreas urbanas clave.</p>
+                
+                <h3>Ciudad de Panamá</h3>
+                <p>El corazón de la comunidad china se encuentra en el Barrio Chino de la Ciudad de Panamá, ubicado en el corregimiento de Bella Vista. Esta área alberga numerosos restaurantes, supermercados, templos y asociaciones culturales chinas.</p>
+                
+                <h3>Colón</h3>
+                <p>La ciudad de Colón tiene una importante comunidad china histórica, establecida desde los tiempos de la construcción del ferrocarril transístmico y el Canal.</p>
+                
+                <h3>David, Chiriquí</h3>
+                <p>En la provincia de Chiriquí, especialmente en la ciudad de David, existe una comunidad china activa dedicada principalmente al comercio y la agricultura.</p>
+                
+                <h3>Santiago, Veraguas</h3>
+                <p>En el centro del país, Santiago alberga una comunidad china más pequeña pero económicamente importante.</p>
+                
+                <h3>Distribución Actual</h3>
+                <p>Según estimaciones recientes, aproximadamente el 70% de la comunidad china en Panamá vive en la Ciudad de Panamá, 15% en Colón, 10% en Chiriquí y el 5% restante se distribuye en otras provincias.</p>
+                
+                
+            </div>
+
+            <!-- Sección de Sitios Históricos (oculta inicialmente) -->
+            <div id="sitios" class="secondary-content">
+                <h2><i class="fas fa-landmark"></i> Sitios Históricos y Culturales Chinos en Panamá</h2>
+                <p>Panamá cuenta con varios sitios históricos y culturales que testimonian la rica herencia china en el país.</p>
+                
+                <h3>El Barrio Chino de la Ciudad de Panamá</h3>
+                <p>Es el barrio chino más grande de América Latina. Su entrada principal está marcada por un impresionante arco chino (paifang) donado por el gobierno de Taiwán. En sus calles se encuentran más de 200 comercios de propiedad china.</p>
+                
+                <h3>Templo Budista de la Ciudad de Panamá</h3>
+                <p>Ubicado en el Barrio Chino, este templo es un centro espiritual para la comunidad budista china. Los visitantes pueden apreciar su arquitectura tradicional y aprender sobre las prácticas budistas.</p>
+                
+                <h3>Asociación China de Panamá</h3>
+                <p>Fundada en 1920, esta asociación ha sido el centro organizativo de la comunidad china en Panamá. Promueve la cultura, la educación y los vínculos entre China y Panamá.</p>
+                
+                <h3>Cementerio Chino de Colón</h3>
+                <p>Este cementerio histórico contiene las tumbas de muchos de los primeros inmigrantes chinos que llegaron a trabajar en la construcción del ferrocarril y el Canal.</p>
+                
+                <h3>Escuela de la Asociación China</h3>
+                <p>Institución educativa que enseña tanto el currículo panameño como clases de mandarín y cultura china, asegurando la preservación de la herencia lingüística.</p>
+                
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cultura China en Panamá</h3>
+                    <p>Un proyecto educativo para explorar la rica herencia cultural china y su influencia en la sociedad panameña.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#inicio" class="footer-link" style="color: #ddd; text-decoration: none;">Inicio</a></li>
+                        <li><a href="#gastronomia" class="footer-link" style="color: #ddd; text-decoration: none;">Gastronomía</a></li>
+                        <li><a href="#vestimenta" class="footer-link" style="color: #ddd; text-decoration: none;">Vestimenta</a></li>
+                        <li><a href="#ubicacion" class="footer-link" style="color: #ddd; text-decoration: none;">Ubicación</a></li>
+                        <li><a href="#sitios" class="footer-link" style="color: #ddd; text-decoration: none;">Sitios Históricos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-envelope"></i> bedoyaevelyn2108@gmail.com</p>
+                    
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 - Todos los derechos reservados, curso de HTML</p>
+                <p>Web desarrollada por: Evelyn Bedoya, Rosanel Quiroga, Samuel Gomez del 12°B</p>
+                <p>Coleguio: José Antonio Remón Cantera
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carrusel de imágenes
+        document.addEventListener('DOMContentLoaded', function() {
+            const slide = document.querySelector('.carousel-slide');
+            const images = document.querySelectorAll('.carousel-slide img');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            
+            let counter = 0;
+            const size = images[0].clientWidth;
+            
+            // Configurar el carrusel
+            slide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+            
+            // Botón siguiente
+            nextBtn.addEventListener('click', () => {
+                if (counter >= images.length - 1) return;
+                counter++;
+                slide.style.transition = "transform 0.5s ease-in-out";
+                slide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+            });
+            
+            // Botón anterior
+            prevBtn.addEventListener('click', () => {
+                if (counter <= 0) return;
+                counter--;
+                slide.style.transition = "transform 0.5s ease-in-out";
+                slide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+            });
+            
+            // Transición automática cada 5 segundos
+            setInterval(() => {
+                if (counter >= images.length - 1) {
+                    counter = 0;
+                } else {
+                    counter++;
+                }
+                slide.style.transition = "transform 0.5s ease-in-out";
+                slide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+            }, 5000);
+            
+            // Ajustar el tamaño del carrusel al cambiar el tamaño de la ventana
+            window.addEventListener('resize', () => {
+                slide.style.transition = "none";
+                slide.style.transform = 'translateX(' + (-images[0].clientWidth * counter) + 'px)';
+            });
+
+            // Sistema de navegación entre secciones
+            const navLinks = document.querySelectorAll('.nav-link');
+            const linkCards = document.querySelectorAll('.link-card');
+            const footerLinks = document.querySelectorAll('.footer-link');
+            const secondaryContents = document.querySelectorAll('.secondary-content');
+            const inicioContent = document.getElementById('inicio-content');
+            
+            // Función para mostrar una sección específica
+            function showSection(sectionId) {
+                // Ocultar todas las secciones secundarias
+                secondaryContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Mostrar contenido de inicio o sección específica
+                if (sectionId === 'inicio') {
+                    inicioContent.style.display = 'block';
+                } else {
+                    inicioContent.style.display = 'none';
+                    document.getElementById(sectionId).classList.add('active');
+                }
+                
+                // Actualizar enlaces activos
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-target') === sectionId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Desplazar hacia arriba
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            // Eventos para enlaces de navegación
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('data-target');
+                    showSection(target);
+                });
+            });
+            
+            // Eventos para tarjetas de enlace
+            linkCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    showSection(target);
+                });
+            });
+            
+            // Eventos para enlaces del pie de página
+            footerLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').replace('#', '');
+                    showSection(target);
+                });
+            });
+            
+            // Botones "Ver más" dentro de las tarjetas
+            document.querySelectorAll('.link-card .btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Evitar que se active el evento del card
+                    const card = this.closest('.link-card');
+                    const target = card.getAttribute('data-target');
+                    showSection(target);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
